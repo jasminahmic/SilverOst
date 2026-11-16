@@ -1,0 +1,189 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #08090a;
+  --color-charcoal: #151719;
+  --color-graphite: #1d2023;
+  --color-silver: #bfc3c7;
+  --color-silver-light: #fafafa; /* logo circle */
+  --color-steel: #777d82;
+
+  /* Brand accents from the logo */
+  --color-brand: #c70202; /* red S */
+  --color-brand-light: #a20102;
+  --color-river: #75ca37; /* green "Silver Ost" river */
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Inter Tight", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-logo: "Syncopate", "Inter Tight", sans-serif;
+
+  --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --default-transition-duration: 300ms;
+  --default-transition-timing-function: var(--ease-premium);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-ink text-silver-light font-sans antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    @apply bg-brand text-silver-light;
+  }
+  :focus-visible {
+    outline: 1px solid var(--color-silver-light);
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    /* Keep the short 0.3s transitions, but stop continuously looping animations */
+    .animate-scroll-cue,
+    .animate-ping {
+      animation: none !important;
+    }
+  }
+}
+
+@layer components {
+  /* Brushed-metal text */
+  .text-metal {
+    background: linear-gradient(
+      100deg,
+      #8d9297 0%,
+      #e5e7e9 28%,
+      #ffffff 42%,
+      #bfc3c7 60%,
+      #777d82 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  /* Brushed-metal surface for primary buttons */
+  .bg-metal {
+    background: linear-gradient(
+      110deg,
+      #9ea3a8 0%,
+      #e5e7e9 35%,
+      #ffffff 50%,
+      #c9cdd1 65%,
+      #9ea3a8 100%
+    );
+    background-size: 200% 100%;
+    background-position: 100% 0;
+    transition: background-position 0.3s var(--ease-premium);
+  }
+  .bg-metal:hover {
+    background-position: 0 0;
+  }
+  /* Glossy red surface for primary buttons: the logo's red (#f70a0b),
+     toned down for the dark UI; same sheen as .bg-metal */
+  .bg-brand-gloss {
+    background: linear-gradient(
+      110deg,
+      #a3121a 0%,
+      #c41a20 35%,
+      #d6302f 50%,
+      #c41a20 65%,
+      #a3121a 100%
+    );
+    background-size: 200% 100%;
+    background-position: 100% 0;
+    transition:
+      background-position 0.3s var(--ease-premium),
+      box-shadow 0.3s var(--ease-premium);
+  }
+  .bg-brand-gloss:hover {
+    background-position: 0 0;
+  }
+  .hairline {
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgb(191 195 199 / 0.35),
+      transparent
+    );
+  }
+  .eyebrow {
+    @apply font-display text-[11px] font-semibold tracking-[0.32em] text-steel uppercase;
+  }
+  /* Black & silver photo grade */
+  .photo-grade {
+    filter: grayscale(0.5) contrast(1.06) brightness(0.95);
+  }
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.06;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  transition:
+    opacity 0.3s var(--ease-premium),
+    transform 0.3s var(--ease-premium);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  /* Fade only, no slide */
+  .reveal {
+    transform: none;
+  }
+}
+
+@keyframes scroll-cue {
+  0% {
+    transform: translateY(-100%);
+  }
+  60%,
+  100% {
+    transform: translateY(220%);
+  }
+}
+.animate-scroll-cue {
+  animation: scroll-cue 2.4s var(--ease-premium) infinite;
+}
+
+@keyframes hero-zoom {
+  from {
+    transform: scale(1.12);
+  }
+  to {
+    transform: scale(1.02);
+  }
+}
+.animate-hero-zoom {
+  animation: hero-zoom 0.3s var(--ease-premium) both;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.animate-fade-up {
+  animation: fade-up 0.3s var(--ease-premium) both;
+}
