@@ -34,7 +34,16 @@ Unknown data (`email`, `openingHours`, `social`) is left empty, and the UI hides
 - [ ] **Google reviews.** Only show them through a permitted integration (Places API or Business Profile API) that fills `reviews`. Never hand-write reviews.
 - [ ] **Logo.** The header uses the official logo as a PNG. A vector (SVG) version would be sharper; the favicon is still a placeholder.
 - [ ] **Privacy text.** Have `src/components/PrivacyDialog.tsx` reviewed against BiH data-protection law and the chosen form provider.
+- [ ] **Search indexing.** Remove the `X-Robots-Tag = "noindex, nofollow"` header block from `netlify.toml` (the test site is hidden from search engines).
 - [ ] **Missing information.** Add the e-mail, opening hours and social profiles, if they exist.
+
+## Deployment
+
+The site deploys to **Netlify** from GitHub. Settings live in `netlify.toml` (build `npm run build`, publish `dist/`, Node 22).
+
+- Every push to `main` redeploys the test site, and each pull request gets its own preview URL.
+- Set `VITE_CONTACT_ENDPOINT` under _Site configuration → Environment variables_, then trigger a new deploy (it is baked in at build time).
+- The test site sends `X-Robots-Tag: noindex, nofollow`, so search engines don't index it. Remove that before launch (see checklist).
 
 ## Photos
 
